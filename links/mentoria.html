@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentoria de Milhas | Travel Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Montserrat", system-ui, sans-serif;
+    background: #F5F4F0;
+    color: #1b2233;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 28px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .glow {
+    position: absolute; top: -40px; left: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(45,84,204,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .logo { height: 36px; width: auto; margin-bottom: 40px; position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.22em;
+    text-transform: uppercase; color: #2D54CC;
+    margin-bottom: 16px; position: relative; z-index: 1;
+  }
+  h1 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 28px; font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.02em; color: #1b2233;
+    text-align: center; margin-bottom: 8px;
+    position: relative; z-index: 1;
+  }
+  .intro {
+    font-size: 14px; line-height: 1.6; color: #485878;
+    text-align: center; max-width: 310px; margin-bottom: 36px;
+    position: relative; z-index: 1;
+  }
+  form {
+    width: 100%; display: flex; flex-direction: column; gap: 20px;
+    position: relative; z-index: 1;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label {
+    font-size: 14px; font-weight: 600; color: #1b2233;
+    letter-spacing: 0.01em;
+  }
+  input[type="text"], input[type="tel"], input[type="number"] {
+    width: 100%; padding: 14px 16px;
+    background: #fff; border: 1.5px solid rgba(30,45,110,0.12);
+    border-radius: 12px; font-family: "Montserrat", sans-serif;
+    font-size: 15px; color: #1b2233;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    outline: none;
+  }
+  input:focus {
+    border-color: #7DD4E0;
+    box-shadow: 0 0 0 3px rgba(125,212,224,0.18);
+  }
+  input::placeholder { color: #b0b8c8; }
+
+  .objetivo-label { margin-bottom: 2px; }
+  .objetivo-options { display: flex; flex-direction: column; gap: 8px; }
+  .objetivo-btn {
+    width: 100%; padding: 14px 18px;
+    background: #fff; border: 1.5px solid rgba(30,45,110,0.12);
+    border-radius: 12px; font-family: "Montserrat", sans-serif;
+    font-size: 14px; font-weight: 500; color: #1b2233;
+    text-align: left; cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .objetivo-btn:hover { border-color: rgba(45,84,204,0.3); }
+  .objetivo-btn.selected {
+    border-color: #2D54CC; color: #2D54CC; font-weight: 600;
+  }
+  .radio-circle {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(30,45,110,0.2);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.14s ease;
+  }
+  .objetivo-btn.selected .radio-circle {
+    border-color: #2D54CC;
+  }
+  .radio-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: transparent; transition: background 0.14s ease;
+  }
+  .objetivo-btn.selected .radio-dot { background: #2D54CC; }
+
+  .btn-submit {
+    width: 100%; padding: 16px 24px; margin-top: 8px;
+    background: #1E2D6E; color: #fff;
+    font-family: "Montserrat", sans-serif; font-size: 16px; font-weight: 700;
+    border: none; border-radius: 999px; cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: 0 4px 20px rgba(30,45,110,0.2);
+  }
+  .btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(30,45,110,0.3);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled {
+    opacity: 0.6; cursor: not-allowed; transform: none;
+  }
+  .privacy {
+    font-size: 11px; line-height: 1.5; color: #8a97ae;
+    text-align: center; margin-top: -8px;
+  }
+  .success-msg {
+    display: none; text-align: center; padding: 40px 20px;
+    position: relative; z-index: 1;
+  }
+  .success-msg h2 {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 26px; font-weight: 700; color: #1E2D6E;
+    margin-bottom: 12px;
+  }
+  .success-msg p {
+    font-size: 15px; line-height: 1.6; color: #485878;
+    max-width: 300px; margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block; margin-top: 24px;
+    font-size: 14px; font-weight: 600; color: #2D54CC;
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+  .error-msg {
+    display: none; background: #fef2f2; color: #b91c1c;
+    padding: 12px 16px; border-radius: 10px; font-size: 13px;
+    text-align: center; margin-top: -8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="glow"></div>
+
+  <img src="assets/wordmark-navy-transparent.png" alt="Travel Up" class="logo">
+
+  <p class="eyebrow">Mentoria de viagens</p>
+
+  <h1>Inscreva-se e comece a viajar melhor</h1>
+
+  <p class="intro">Preencha o formulário abaixo. Entraremos em contato pelo WhatsApp.</p>
+
+  <form id="mentoriaForm" novalidate>
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+    </div>
+
+    <div class="field">
+      <label for="whatsapp">WhatsApp</label>
+      <input type="tel" id="whatsapp" name="whatsapp" placeholder="(00) 00000-0000" required>
+    </div>
+
+    <div class="field">
+      <label for="idade">Idade</label>
+      <input type="number" id="idade" name="idade" placeholder="Ex: 32" required>
+    </div>
+
+    <div class="field">
+      <label class="objetivo-label">Objetivo</label>
+      <div class="objetivo-options">
+        <button type="button" class="objetivo-btn" data-value="Viajar mais" onclick="selectObjetivo(this)">
+          <span class="radio-circle"><span class="radio-dot"></span></span>
+          Viajar mais
+        </button>
+        <button type="button" class="objetivo-btn" data-value="Viajar melhor (de executiva)" onclick="selectObjetivo(this)">
+          <span class="radio-circle"><span class="radio-dot"></span></span>
+          Viajar melhor (de executiva)
+        </button>
+        <button type="button" class="objetivo-btn" data-value="Economizar nas viagens" onclick="selectObjetivo(this)">
+          <span class="radio-circle"><span class="radio-dot"></span></span>
+          Economizar nas viagens
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="viagens">Quantas vezes por ano você viaja?</label>
+      <input type="number" id="viagens" name="viagens" placeholder="Ex: 3" required>
+    </div>
+
+    <div class="field">
+      <label for="gasto">Gasto mensal no cartão</label>
+      <input type="text" id="gasto" name="gasto" placeholder="R$ 0,00" required>
+    </div>
+
+    <div class="error-msg" id="errorMsg">Preencha todos os campos antes de enviar.</div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">Quero me inscrever</button>
+
+    <p class="privacy">Seus dados estão seguros. Sem spam.</p>
+  </form>
+
+  <div class="success-msg" id="successMsg">
+    <h2>Inscrição recebida!</h2>
+    <p>Obrigada pelo interesse. Entraremos em contato pelo WhatsApp em breve.</p>
+    <a href="index.html" class="back-link">Voltar</a>
+  </div>
+</div>
+
+<script>
+  // ======================================================
+  // IMPORTANTE: Substitua a URL abaixo pela URL do seu
+  // Google Apps Script após implantá-lo.
+  // ======================================================
+  const APPS_SCRIPT_URL = 'COLE_A_URL_DO_APPS_SCRIPT_AQUI';
+
+  let objetivoSelecionado = '';
+
+  function selectObjetivo(btn) {
+    document.querySelectorAll('.objetivo-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    objetivoSelecionado = btn.dataset.value;
+  }
+
+  // Máscara de WhatsApp
+  document.getElementById('whatsapp').addEventListener('input', function(e) {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length > 11) v = v.slice(0, 11);
+    if (v.length > 7) v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if (v.length > 2) v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+    e.target.value = v;
+  });
+
+  document.getElementById('mentoriaForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const errorEl = document.getElementById('errorMsg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    const nome = document.getElementById('nome').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const idade = document.getElementById('idade').value.trim();
+    const viagens = document.getElementById('viagens').value.trim();
+    const gasto = document.getElementById('gasto').value.trim();
+
+    if (!nome || !whatsapp || !idade || !objetivoSelecionado || !viagens || !gasto) {
+      errorEl.textContent = 'Preencha todos os campos antes de enviar.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    errorEl.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    const payload = {
+      nome, whatsapp, idade,
+      objetivo: objetivoSelecionado,
+      viagens, gasto
+    };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('mentoriaForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    } catch (err) {
+      errorEl.textContent = 'Erro ao enviar. Tente novamente.';
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Quero me inscrever';
+    }
+  });
+</script>
+</body>
+</html>
